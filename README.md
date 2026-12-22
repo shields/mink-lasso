@@ -181,6 +181,16 @@ and packages the exe in `dist/mink-lasso.zip`; also needs `zip`), `make fmt`,
 Docker). Run `lefthook install` once after cloning so `make lint` runs before
 every commit.
 
+`make lint` and `make fmt` need [Bun](https://bun.sh/) (any version) to install
+the one that `package.json` pins for this platform's `@oven/bun-*` entry, which
+they then run for `bun fmt`; Renovate updates the pin. Each run first checks
+that this platform has an entry and that `packageManager` names its version,
+then runs `bun install`, which changes nothing when `node_modules` is current.
+The install runs the pinned build when `node_modules` holds it and the Bun on
+`PATH` otherwise; a build whose binary does not run is reported with how to fix
+it, not repaired. Windows has no pinned build, so there they run the Bun on
+`PATH`.
+
 The GUI needs Windows, but everything else builds and tests on macOS and Linux.
 `make sim` runs a simulated controller and
 `make run RUN_ARGS="-watch /tmp/w -serial G3-1 -address 127.0.0.1:65535"` runs
