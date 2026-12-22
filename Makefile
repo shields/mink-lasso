@@ -50,11 +50,11 @@ lint: actions-lock-verify-local $(GOLANGCI)
 	go mod tidy -diff
 	$(GOLANGCI) run ./...
 	GOOS=windows $(GOLANGCI) run ./...
-	bunx prettier --check .
+	bun fmt --check
 
 fmt: $(GOLANGCI)
 	$(GOLANGCI) fmt ./...
-	bunx prettier --write .
+	bun fmt
 
 test:
 	go test $(GO_TEST_FLAGS) ./...
