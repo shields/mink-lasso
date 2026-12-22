@@ -17,7 +17,7 @@ limitations under the License.
 # Agents
 
 Conventions come from `../right-answers` (Makefile as the entry point, Lefthook,
-gofumpt and the shared golangci-lint config, Prettier, SHA-pinned actions,
+gofumpt and the shared golangci-lint config, bun fmt, SHA-pinned actions,
 Chicago style). Run `lefthook install` after cloning. This file lists only what
 is specific to this repository.
 

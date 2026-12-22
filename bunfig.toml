@@ -1,3 +1,6 @@
 [install]
 # Three days, as in Renovate's npm cooldown.
 minimumReleaseAge = 259200
+
+[fmt]
+proseWrap = "always"
