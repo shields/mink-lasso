@@ -108,7 +108,7 @@ version:
 winres:
 	go tool go-winres make --in build/winres.json --out cmd/mink-lasso/rsrc --arch amd64
 
-MMDC_IMAGE := ghcr.io/mermaid-js/mermaid-cli/mermaid-cli:12.0.1@sha256:18938e53497376d524e04b1fc0bf7b6d61a491ce9ff7032bb2855d57155acb10
+MMDC_IMAGE := ghcr.io/mermaid-js/mermaid-cli/mermaid-cli:12.0.1@sha256:3f399dac5ba1b594ec97304f0203fb45b92740df3829a5e3e69f477caee4664f
 # The container runs as the caller so it can write to the checkout, and that
 # user needs a HOME that Chrome can write to.
 MMDC := docker run --rm -u "$$(id -u):$$(id -g)" -e HOME=/tmp -v "$(CURDIR):/data" $(MMDC_IMAGE) -b transparent
